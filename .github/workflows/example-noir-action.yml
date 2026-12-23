@@ -6,7 +6,7 @@ on:
 
 jobs:
   noir-analysis:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     name: OWASP Noir Security Analysis
     steps:
       - name: Checkout code
