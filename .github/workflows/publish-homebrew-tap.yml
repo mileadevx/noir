@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 jobs:
   homebrew-releaser:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     name: homebrew-releaser
     steps:
       - name: Release Noir to Homebrew tap
