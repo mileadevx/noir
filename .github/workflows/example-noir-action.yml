@@ -6,7 +6,7 @@ on:
 
 jobs:
   noir-analysis:
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     name: OWASP Noir Security Analysis
     steps:
       - name: Checkout code

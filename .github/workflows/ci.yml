@@ -19,7 +19,7 @@ on:
         default: ""
 jobs:
   build-crystal:
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     strategy:
       matrix:
         crystal-version: [1.17.0, 1.18.0, 1.19.0]
@@ -33,7 +33,7 @@ jobs:
       - name: Build
         run: shards build
   build-docker:
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     strategy:
       matrix:
         arch: [linux/amd64, linux/arm64]
@@ -66,13 +66,13 @@ jobs:
           cache-from: type=gha,scope=${{ matrix.arch }}
           cache-to: type=gha,mode=max,scope=${{ matrix.arch }}
   lint:
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     steps:
       - uses: actions/checkout@v6
       - name: Run Ameba linter
         uses: crystal-ameba/github-action@master
   tests:
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     container:
       image: 84codes/crystal:latest-debian-13
     steps:
@@ -83,7 +83,7 @@ jobs:
         run: crystal spec
   build-snapcraft:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     permissions:
       contents: read
     strategy:
@@ -103,7 +103,7 @@ jobs:
         with:
           snap: ${{ steps.build.outputs.snap }}
   build-nix-flake:
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6

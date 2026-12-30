@@ -11,7 +11,7 @@ on:
         default: ""
 jobs:
   contributors:
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     steps:
       - uses: wow-actions/contributors-list@v1
         with:
